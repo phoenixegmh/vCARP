@@ -1,7 +1,7 @@
-# CARP Planner v1.2.0
+# CARP Planner v1.4.1
 **Computed Air Release Point Planning Tool for Microsoft Flight Simulator**
 
-CARP Planner computes the release point for airdrop missions using the procedures defined in AFMAN 11-231. Enter your drop zone details, fetch real-world weather data, and the tool calculates where to release your cargo so it lands on the Point of Impact. Supports CDS, Personnel, and Heavy Equipment drop types.
+CARP Planner computes the release point for airdrop missions using the procedures defined in AFMAN 11-231. Enter your drop zone details, fetch real-world weather data, and the tool calculates where to release your cargo so it lands on the Point of Impact. Supports CDS, Personnel, and Heavy Equipment drop types. It can also connect to MSFS and steer the aircraft down the run-in by moving its selected heading.
 
 ---
 
@@ -12,6 +12,8 @@ CARP Planner computes the release point for airdrop missions using the procedure
 No additional software is required. The application will check for updates automatically on startup and notify you when a new version is available.
 
 > **Windows SmartScreen:** On first run, right-click the EXE → Properties → tick **Unblock** → OK.
+
+> **Updating:** if you have a **config.json** file next to the EXE, delete it. An old one hides the new aircraft settings.
 
 ---
 
@@ -26,6 +28,18 @@ No additional software is required. The application will check for updates autom
 8. Use the **tactical map** and **steering compass** to plan your run
 9. Click **EXPORT** to save a printable HTML data card
 
+### Flying it with the live sim link
+1. With MSFS running and your flight loaded, click **⚡ CONNECT SIM**
+2. Position before the CARP, roughly on the run-in course
+3. Engage the autopilot in selected heading mode:
+   - **iniBuilds A400M** — pull the heading knob, with the heading reference on **MAG**
+   - **Blackbird C-130J** — press the HEADING knob in, press **HDG ON**, and hold steady for 5 seconds
+4. Click **STEER**. vCARP moves the selected heading to fly the run-in, then lets go 3 seconds before the CARP
+5. Follow the on-screen light: **red** on the run-in, **green** at the CARP, **red** at the red light point
+6. For more than one pass, tick **Auto racetrack** before or after engaging STEER
+
+vCARP only controls heading. Altitude, speed and terrain clearance are always yours. Click **STEER** again to stop.
+
 ---
 
 ## Key Features
@@ -38,6 +52,15 @@ No additional software is required. The application will check for updates autom
 - Load weight gross error check — warns if entry is outside valid ballistic range
 - Multi-pass handling with racetrack turn direction
 
+### Live Sim Link
+- Aircraft position, trail, distance to CARP and distance off the run-in line
+- Run-in steering through the aircraft's selected heading
+- **Auto racetrack** — flies the turns and outbound leg between passes, with a pass counter
+- Red / green / red drop lights on screen
+- Live sim wind used at drop altitude, with a caution if it differs from the forecast
+- **TEST HDG** — finds which heading control method works on your aircraft
+- Flown with the **iniBuilds A400M** and **Blackbird C-130J**. Other aircraft may work but have not been tested
+
 ### Weather
 - Real-world weather from Open-Meteo with forecast support (Time on Target)
 - WMM-2025 magnetic declination
@@ -46,8 +69,7 @@ No additional software is required. The application will check for updates autom
 ### Tactical Map
 - **Schematic mode** — dark tactical overlay, works offline
 - **OSM tile mode** — live OpenStreetMap background, toggled via the 🗺 Map button
-  - Tiles pre-loaded on Compute (zoom levels 9–19 around CARP, APDIP, and EODP)
-  - Progressive tile loading — tiles appear as they arrive
+  - Tiles load as you view them and are kept on your PC for later use
   - Zoom via **+** / **−** buttons (discrete OSM zoom steps; overlay and tiles always in sync)
 - Personnel drops: 400-yard safety margin zone drawn in amber ahead of PI
 - HUD overlays (wind barb, north arrow, scale bar) with dark backing for legibility over map tiles
@@ -55,7 +77,7 @@ No additional software is required. The application will check for updates autom
 
 ### Navigation & Export
 - Steering compass with heading bug and drift correction
-- Waypoints: APDIP (4 NM prior), CARP, and EODP (end of drop)
+- Waypoints: APDIP (adjustable, 4 NM prior by default), CARP, and EODP (end of drop)
 - Save and load Drop Zone mission profiles
 - HTML data card export (printable from browser)
 - Aircraft IAS auto-updates to default drop speed on aircraft or drop type change
@@ -101,7 +123,7 @@ If you find CARP Planner useful, consider supporting its development:
 
 ☕ **[Buy me a coffee on Ko-fi](https://ko-fi.com/phoenixegmh)**
 
-Your support helps fund continued development, new features, and Phase 2 (SimConnect integration).
+Your support helps fund continued development, new features, and support for more aircraft.
 
 ---
 
